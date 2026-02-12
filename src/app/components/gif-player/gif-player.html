@@ -1,0 +1,35 @@
+<div class="gif-player" [style.left.%]="gifPosition" [style.width.%]="gifWidth">
+  <div class="gif-wrapper">
+    <!-- PLAYING GIF - WITH REFERENCE FOR FORCE LOOP -->
+    <img #gifElement
+         *ngIf="currentGif === 'playing'"
+         [src]="gifSrc"
+         alt="Kids playing tug of war"
+         class="gif-image playing-gif"
+         [class.paused]="isPaused"
+         (error)="onGifError()">
+    
+    <!-- WINNER GIFS -->
+    <img *ngIf="currentGif === 'leftWin'"
+         src="/gifs/left-win.gif"
+         alt="Left team victory celebration"
+         class="gif-image winner-gif"
+         [class.winner]="isWinner">
+         
+    <img *ngIf="currentGif === 'rightWin'"
+         src="/gifs/right-win.gif"
+         alt="Right team victory celebration"
+         class="gif-image winner-gif"
+         [class.winner]="isWinner">
+    
+    <!-- Position indicator -->
+    <div class="position-indicator" *ngIf="showPosition">
+      {{gifPosition.toFixed(1)}}%
+    </div>
+
+    <!-- One click to win indicator -->
+    <div class="about-to-win-indicator" *ngIf="showAboutToWin">
+      ⭐ ONE MORE CLICK! ⭐
+    </div>
+  </div>
+</div>  

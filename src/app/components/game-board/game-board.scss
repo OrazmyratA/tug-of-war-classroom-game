@@ -1,0 +1,207 @@
+.game-board {
+      display: flex;
+      height: 60vh;
+      min-height: 400px;
+      position: relative;
+      margin: 1rem;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+     /* Center Line - ADD THIS */
+  .center-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    transform: translateX(-50%);
+    z-index: 20;
+    pointer-events: none; /* Allow clicks to pass through */
+    
+    /* Dashed, faded, transparent effect */
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.8) 10%,
+      rgba(255, 255, 255, 0.8) 90%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    
+    /* Dashed line effect */
+    background-image: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.8) 0px,
+      rgba(255, 255, 255, 0.8) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+    
+    /* Fade out at edges */
+    mask-image: linear-gradient(
+      to bottom,
+      transparent,
+      black 20%,
+      black 80%,
+      transparent
+    );
+    
+    /* Subtle glow effect */
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    
+    /* Animation - subtle pulse */
+    animation: centerLinePulse 3s infinite ease-in-out;
+  }
+
+    .click-zone {
+      flex: 1; /* 40% each */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+    }
+
+    .click-zone:hover:not(.disabled) {
+      transform: scale(1.02);
+    }
+
+    .click-zone.disabled {
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .left-zone {
+      background: linear-gradient(90deg, rgba(33, 150, 243, 0.15), rgba(33, 150, 243, 0.05));
+      border-right: 2px dashed rgba(33, 150, 243, 0.3);
+    }
+
+    .right-zone {
+      background: linear-gradient(90deg, rgba(244, 67, 54, 0.05), rgba(244, 67, 54, 0.15));
+      border-left: 2px dashed rgba(244, 67, 54, 0.3);
+    }
+
+    .click-zone.about-to-win {
+      animation: pulse-glow 1s infinite alternate;
+      box-shadow: inset 0 0 50px rgba(255, 215, 0, 0.3);
+    }
+
+    @keyframes pulse-glow {
+      0% { box-shadow: inset 0 0 30px rgba(255, 215, 0, 0.3); }
+      100% { box-shadow: inset 0 0 60px rgba(255, 215, 0, 0.6); }
+    }
+
+    .zone-label {
+      text-align: center;
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .team-name {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .click-hint {
+      font-size: 1rem;
+      color: #666;
+    }
+
+    .gif-container {
+      flex: 8; /* CHANGED from 3 to 8 - MUCH BIGGER for larger GIF */
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .winner-announcement {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .winner-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 500px;
+      animation: pop-in 0.5s;
+    }
+
+    @keyframes pop-in {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .winner-card h2 {
+      color: #4CAF50;
+      margin-bottom: 1rem;
+    }
+
+    .reset-btn {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .reset-btn:hover {
+      transform: scale(1.05);
+      background: #45a049;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+      .game-board {
+        flex-direction: column;
+        height: 70vh;
+      }
+
+      .click-zone {
+        flex: 0.5;
+        min-height: 60px;
+      }
+
+     .gif-container {
+        flex: 9; /* Even bigger on mobile */
+      }
+
+      .left-zone {
+        border-right: none;
+        border-bottom: 3px dashed rgba(33, 150, 243, 0.5);
+      }
+
+      .right-zone {
+        border-left: none;
+        border-top: 3px dashed rgba(244, 67, 54, 0.5);
+      }
+
+      .team-name {
+        font-size: 1.2rem;
+      }
+
+      .click-hint {
+        font-size: 0.9rem;
+      }
+    }

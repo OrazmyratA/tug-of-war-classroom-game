@@ -1,0 +1,66 @@
+<div class="score-board">
+      <!-- Left Team Score -->
+      <div class="team-score left-team" [class.about-to-win]="leftAboutToWin">
+        <div class="team-header">
+          <div class="team-icon">🏆</div>
+          <h3 class="team-name">{{leftTeamName}}</h3>
+        </div>
+        
+        <div class="score-display">
+          <div class="clicks">{{leftClicks}}</div>
+          <div class="label">CLICKS</div>
+        </div>
+
+        <!-- About to win indicator -->
+        <div class="excitement-indicator" *ngIf="leftAboutToWin">
+          <div class="sparkle">✨</div>
+          <div class="message">ONE MORE CLICK!</div>
+          <div class="sparkle">✨</div>
+        </div>
+
+        <!-- Click to win progress -->
+        <div class="progress-container" *ngIf="showClickProgress">
+          <div class="progress-label">
+            {{leftClicks}}/{{winClickCount}}
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="leftProgress"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VS Separator -->
+      <div class="vs-separator">
+        <div class="vs-circle">VS</div>
+      </div>
+
+      <!-- Right Team Score -->
+      <div class="team-score right-team" [class.about-to-win]="rightAboutToWin">
+        <div class="team-header">
+          <h3 class="team-name">{{rightTeamName}}</h3>
+          <div class="team-icon">🏆</div>
+        </div>
+        
+        <div class="score-display">
+          <div class="clicks">{{rightClicks}}</div>
+          <div class="label">CLICKS</div>
+        </div>
+
+        <!-- About to win indicator -->
+        <div class="excitement-indicator" *ngIf="rightAboutToWin">
+          <div class="sparkle">✨</div>
+          <div class="message">ONE MORE CLICK!</div>
+          <div class="sparkle">✨</div>
+        </div>
+
+        <!-- Click to win progress -->
+        <div class="progress-container" *ngIf="showClickProgress">
+          <div class="progress-label">
+            {{rightClicks}}/{{winClickCount}}
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="rightProgress"></div>
+          </div>
+        </div>
+      </div>
+    </div>

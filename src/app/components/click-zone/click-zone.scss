@@ -1,0 +1,168 @@
+.click-zone {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+      min-height: 150px;
+    }
+
+    .click-zone:hover:not(.disabled) {
+      transform: scale(1.02);
+    }
+
+    .click-zone.disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .click-zone.left {
+      background: linear-gradient(90deg, 
+        rgba(33, 150, 243, 0.3) 0%, 
+        rgba(33, 150, 243, 0.1) 100%);
+      border-right: 3px dashed rgba(33, 150, 243, 0.5);
+    }
+
+    .click-zone.right {
+      background: linear-gradient(90deg, 
+        rgba(244, 67, 54, 0.1) 0%, 
+        rgba(244, 67, 54, 0.3) 100%);
+      border-left: 3px dashed rgba(244, 67, 54, 0.5);
+    }
+
+    .click-zone.about-to-win {
+      animation: zone-pulse 1s infinite alternate;
+    }
+
+    @keyframes zone-pulse {
+      0% {
+        box-shadow: inset 0 0 30px rgba(255, 215, 0, 0.3);
+        background-color: rgba(255, 215, 0, 0.1);
+      }
+      100% {
+        box-shadow: inset 0 0 60px rgba(255, 215, 0, 0.6);
+        background-color: rgba(255, 215, 0, 0.2);
+      }
+    }
+
+    .zone-content {
+      text-align: center;
+      padding: 1.5rem;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      z-index: 2;
+      position: relative;
+      min-width: 200px;
+    }
+
+    .team-name {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    .team-name.bouncing {
+      animation: bounce 0.5s infinite alternate;
+      color: #FF9800;
+    }
+
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-5px); }
+    }
+
+    .instruction {
+      font-size: 1.2rem;
+      color: #666;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .click-count {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #2196F3;
+      margin: 0.5rem 0;
+    }
+
+    .click-zone.right .click-count {
+      color: #F44336;
+    }
+
+    .win-indicator {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 1rem;
+      padding: 0.5rem;
+      background: linear-gradient(45deg, #FFD700, #FFA500);
+      border-radius: 10px;
+      animation: win-pulse 0.8s infinite alternate;
+    }
+
+    @keyframes win-pulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+
+    .message {
+      font-weight: bold;
+      color: #8B4513;
+      font-size: 1rem;
+    }
+
+    .sparkle {
+      animation: sparkle-spin 1.5s infinite linear;
+      font-size: 1.2rem;
+    }
+
+    @keyframes sparkle-spin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.3); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .glow-effect {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(
+        circle at center,
+        rgba(255, 215, 0, 0.4) 0%,
+        transparent 70%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+      .click-zone {
+        min-height: 120px;
+      }
+
+      .zone-content {
+        padding: 1rem;
+        min-width: 150px;
+      }
+
+      .team-name {
+        font-size: 1.4rem;
+      }
+
+      .instruction {
+        font-size: 1rem;
+      }
+
+      .click-count {
+        font-size: 1.5rem;
+      }
+    }

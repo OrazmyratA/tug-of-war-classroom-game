@@ -1,0 +1,113 @@
+<div class="modal-overlay" (click)="onOverlayClick($event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>⚙️ Game Settings</h2>
+      <button class="close-btn" (click)="closeModal()">×</button>
+    </div>
+
+    <div class="modal-body">
+      <form #settingsForm="ngForm">
+        
+        <!-- Team Names -->
+        <div class="form-group">
+          <label>Left Team Name:</label>
+          <input type="text" 
+                 [(ngModel)]="formSettings.leftTeamName" 
+                 name="leftTeamName"
+                 required
+                 maxlength="20"
+                 placeholder="Blue Tigers">
+        </div>
+
+        <div class="form-group">
+          <label>Right Team Name:</label>
+          <input type="text" 
+                 [(ngModel)]="formSettings.rightTeamName" 
+                 name="rightTeamName"
+                 required
+                 maxlength="20"
+                 placeholder="Red Panthers">
+        </div>
+
+        <!-- Movement Settings -->
+        <div class="form-group">
+          <label>Movement per click (pixels):</label>
+          <input type="number" 
+                 [(ngModel)]="formSettings.movementPixels" 
+                 name="movementPixels"
+                 min="1" 
+                 max="100"
+                 required
+                 class="number-input">
+          <div class="hint">Higher = faster movement</div>
+        </div>
+
+        <!-- Timer Settings -->
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" 
+                   [(ngModel)]="formSettings.enableTimer" 
+                   name="enableTimer"
+                   (change)="onTimerToggle()">
+            <span class="checkmark"></span>
+            Enable Timer
+          </label>
+          
+          <div class="timer-settings" *ngIf="formSettings.enableTimer">
+            <label>Timer Duration:</label>
+            <div class="timer-input">
+              <input type="number" 
+                     [(ngModel)]="timerMinutes" 
+                     name="timerMinutes"
+                     min="1" 
+                     max="10"
+                     required>
+              <span>minutes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Win Condition -->
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" 
+                   [(ngModel)]="formSettings.winByClickCount" 
+                   name="winByClickCount"
+                   (change)="onWinConditionToggle()">
+            <span class="checkmark"></span>
+            Win by Click Count
+          </label>
+          
+          <div class="click-settings" *ngIf="formSettings.winByClickCount">
+            <label>Clicks to Win:</label>
+            <input type="number" 
+                   [(ngModel)]="formSettings.winClickCount" 
+                   name="winClickCount"
+                   min="5" 
+                   max="50"
+                   required
+                   class="number-input">
+            <div class="hint">First team to reach this many clicks wins</div>
+          </div>
+        </div>
+
+        <!-- Action Buttons - SIMPLIFIED to ONE button -->
+        <div class="modal-actions">
+          <button type="button" class="btn secondary" (click)="resetToDefaults()">
+            Reset Defaults
+          </button>
+          <button type="button" class="btn secondary" (click)="closeModal()">
+            Cancel
+          </button>
+          
+          <!-- ✅ SINGLE SAVE BUTTON -->
+          <button type="button" class="btn primary" 
+                  (click)="saveSettings()"
+                  [disabled]="!settingsForm.form.valid">
+            💾 Save Settings
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

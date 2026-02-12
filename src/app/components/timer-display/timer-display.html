@@ -1,0 +1,33 @@
+<!-- Timer Display Component HTML - COMPLETE UPDATED VERSION -->
+
+<!-- Main Timer Display - Only show when timer is enabled and has time -->
+<div *ngIf="isVisible && (minutes > 0 || seconds > 0)" 
+     class="timer-container" 
+     [class.warning]="isWarning" 
+     [class.critical]="isCritical">
+  
+  <div class="timer-icon">⏱️</div>
+  
+  <!-- Display minutes and seconds with leading zeros -->
+  <div class="timer-display">
+    {{minutes | number:'2.0-0'}}:{{seconds | number:'2.0-0'}}
+  </div>
+  
+  <!-- <div class="timer-label">TIME REMAINING</div> -->
+  
+</div>
+
+<!-- Time's Up Display - Show when timer reaches 0 -->
+<div *ngIf="isVisible && minutes === 0 && seconds === 0" 
+     class="timer-container time-up">
+  
+  <div class="timer-icon">⏰</div>
+  <div class="timer-display">00:00</div>
+  <div class="timer-label">TIME'S UP!</div>
+  
+</div>
+
+<!-- Debug Display - ONLY FOR TESTING, remove after fixing -->
+<div *ngIf="false" style="position: fixed; bottom: 10px; left: 10px; background: black; color: white; padding: 10px; z-index: 9999;">
+  Timer Debug: {{minutes}}:{{seconds}} | Warning: {{isWarning}} | Critical: {{isCritical}} | Visible: {{isVisible}}
+</div>

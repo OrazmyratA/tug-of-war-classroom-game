@@ -1,0 +1,36 @@
+<div class="click-zone" 
+         [class.left]="side === 'left'"
+         [class.right]="side === 'right'"
+         [class.disabled]="disabled"
+         [class.about-to-win]="aboutToWin"
+         (click)="onZoneClick()">
+      
+      <div class="zone-content">
+        <!-- Team Name -->
+        <div class="team-name" [class.bouncing]="aboutToWin">
+          {{teamName}}
+        </div>
+
+        <!-- Click Instruction -->
+        <div class="instruction">
+          <span *ngIf="side === 'left'">← </span>
+          CLICK HERE
+          <span *ngIf="side === 'right'"> →</span>
+        </div>
+
+        <!-- Click Count -->
+        <div class="click-count">
+          {{clickCount}} CLICKS
+        </div>
+
+        <!-- About to Win Indicator -->
+        <div class="win-indicator" *ngIf="aboutToWin">
+          <div class="sparkle">✨</div>
+          <div class="message">ONE MORE!</div>
+          <div class="sparkle">✨</div>
+        </div>
+
+        <!-- Glow effect for about to win -->
+        <div class="glow-effect" *ngIf="aboutToWin"></div>
+      </div>
+    </div>

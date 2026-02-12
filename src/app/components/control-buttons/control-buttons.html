@@ -1,0 +1,30 @@
+ <div class="control-buttons">
+      <!-- Start Button -->
+      <button *ngIf="showStartButton" 
+              class="btn start-btn" 
+              (click)="startGame()"
+              [disabled]="isGameRunning">
+        🚀 START GAME
+      </button>
+
+      <!-- Pause Button -->
+      <button *ngIf="showPauseButton" 
+              class="btn pause-btn" 
+              (click)="pauseGame()">
+        ⏸️ PAUSE
+      </button>
+
+      <!-- Resume Button -->
+      <button *ngIf="showResumeButton" 
+              class="btn resume-btn" 
+              (click)="resumeGame()">
+        ▶️ RESUME
+      </button>
+
+      <!-- Reset Button -->
+      <button *ngIf="showResetButton" 
+              class="btn reset-btn" 
+              (click)="resetGame()">
+        🔄 PLAY AGAIN
+      </button>
+    </div>

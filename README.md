@@ -57,3 +57,49 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+
+
+# Create folder structure for GIFs and sounds
+mkdir -p src/assets/gifs
+mkdir -p src/assets/sounds
+
+# Place your 3 GIFs here:
+# 1. src/assets/gifs/playing.gif (kids playing)
+# 2. src/assets/gifs/left-win.gif (left team wins)
+# 3. src/assets/gifs/right-win.gif (right team wins)
+
+# Place victory sound:
+# src/assets/sounds/victory.mp3 (or .wav)
+
+
+
+src/
+├── app/
+│   ├── components/
+│   │   ├── game-board/
+│   │   ├── settings-modal/
+│   │   ├── gif-player/
+│   │   ├── score-board/
+│   │   ├── timer-display/
+│   │   ├── control-buttons/
+│   │   └── click-zone/
+│   ├── directives/
+│   │   └── click-zone-handler/
+│   ├── models/
+│   │   ├── game-settings.ts
+│   │   ├── team.ts
+│   │   └── game-state.ts
+│   ├── services/
+│   │   └── game-state.service.ts
+│   ├── app.module.ts
+│   └── app.component.ts
+├── assets/
+│   ├── gifs/
+│   │   ├── playing.gif
+│   │   ├── left-win.gif
+│   │   └── right-win.gif
+│   └── sounds/
+│       └── victory.mp3
+└── styles.scss

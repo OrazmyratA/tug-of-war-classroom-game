@@ -1,0 +1,338 @@
+/* ============================================
+   APP COMPONENT STYLES - COMPLETE UPDATED VERSION
+   ============================================ */
+
+/* 1. OVERLAY SYSTEM - NEW ADDITION */
+
+/* WINNER OVERLAY STYLES */
+.winner-overlay {
+  z-index: 1002;
+  
+  .winner-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 600px; /* Wider for GIF */
+    animation: popIn 0.5s ease;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    
+    h2 {
+      color: #4CAF50;
+      margin-bottom: 1rem;
+      font-size: 2.5rem;
+      
+      /* Draw style */
+      &:has(+ .draw-gif-placeholder) {
+        color: #FF9800; /* Orange for draw */
+      }
+    }
+    
+    p {
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      color: #333;
+    }
+  }
+}
+
+/* Winner GIF Container */
+.winner-gif-container {
+  margin: 20px 0;
+  max-height: 200px;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  
+  .winner-gif {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+    object-fit: contain;
+    border: none !important;
+    outline: none !important;
+  }
+  
+  .draw-gif-placeholder {
+    padding: 30px;
+    background: linear-gradient(135deg, #FF9800, #FF5722);
+    border-radius: 15px;
+    
+    .draw-symbol {
+      font-size: 4rem;
+      margin-bottom: 10px;
+    }
+    
+    p {
+      color: white;
+      font-size: 1.5rem;
+      margin: 0;
+    }
+  }
+}
+
+/* Play Again Button */
+.reset-btn {
+  background: linear-gradient(135deg, #9C27B0, #6A1B9A) !important;
+  color: white;
+  margin-top: 20px;
+  animation: pulse 2s infinite;
+}
+
+/* Settings Modal should NOT blur background */
+app-settings-modal {
+  z-index: 2000; /* Above everything */
+}
+
+/* Ensure game content is not blurred when settings is open */
+.app-container:has(app-settings-modal) {
+  filter: none !important;
+}
+
+/* Draw state animations */
+@keyframes drawPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.draw-gif-placeholder .draw-symbol {
+  animation: drawPulse 2s infinite;
+}
+
+/* Responsive winner overlay */
+@media (max-width: 768px) {
+  .winner-card {
+    max-width: 90% !important;
+    padding: 20px !important;
+    
+    h2 {
+      font-size: 1.8rem !important;
+    }
+    
+    p {
+      font-size: 1.1rem !important;
+    }
+  }
+  
+  .winner-gif-container {
+    max-height: 150px;
+    
+    .draw-gif-placeholder {
+      padding: 20px;
+      
+      .draw-symbol {
+        font-size: 3rem;
+      }
+    }
+  }
+}
+
+.overlay-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+/* Big action button (Start/Resume) */
+.big-action-button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 40px 80px;
+  font-size: 3rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 400px;
+  animation: pulse 2s infinite;
+}
+
+.big-action-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+.big-action-button:active {
+  transform: scale(0.98);
+}
+
+.button-subtitle {
+  font-size: 1.2rem;
+  margin-top: 15px;
+  opacity: 0.9;
+  font-weight: normal;
+}
+
+/* Small pause button */
+.pause-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 1001; /* Higher than overlay */
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.pause-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+/* 2. ANIMATIONS - NEW ADDITION */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+/* 3. RESPONSIVE ADJUSTMENTS - NEW ADDITION */
+@media (max-width: 768px) {
+  .big-action-button {
+    min-width: 300px;
+    padding: 30px 50px;
+    font-size: 2rem;
+  }
+  
+  .button-subtitle {
+    font-size: 1rem;
+  }
+  
+  .pause-button {
+    top: 10px;
+    right: 10px;
+    font-size: 1rem;
+    padding: 8px 16px;
+  }
+}
+
+/* 4. YOUR EXISTING STYLES (KEEP THESE) */
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+}
+
+.app-container.paused {
+  filter: blur(5px);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.gear-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.gear-btn:hover:not(:disabled) {
+  transform: rotate(90deg);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.gear-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.game-title {
+  flex: 1;
+  text-align: center;
+  margin: 0;
+  color: white;
+  font-size: 2.5rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* 5. REMOVE OR KEEP THESE OLD PAUSE STYLES (OPTIONAL) */
+/* If you're replacing the old pause system, you can remove these: */
+
+
+.pause-content h2 {
+  margin-bottom: 2rem;
+  color: #333;
+}
+
+
+.resume-btn:hover {
+  transform: scale(1.1);
+  background: #45a049;
+}
+
+/* 6. BROWSER SUPPORT FALLBACKS */
+@supports not (backdrop-filter: blur(8px)) {
+  .overlay-blur {
+    background: rgba(0, 0, 0, 0.85); /* Darker fallback */
+  }
+  
+  .pause-button {
+    background: rgba(255, 255, 255, 0.3); /* Less transparent fallback */
+  }
+}
+
+/* 7. HIGH CONTRAST MODE SUPPORT */
+@media (prefers-contrast: high) {
+  .big-action-button {
+    border: 3px solid white;
+  }
+  
+  .pause-button {
+    border: 3px solid white;
+  }
+}
+
+/* 8. PRINT STYLES */
+@media print {
+  .overlay-blur,
+  .pause-button,
+  .gear-btn,
+  button {
+    display: none !important;
+  }
+  
+  .app-container {
+    background: white !important;
+  }
+  
+  .game-title {
+    color: black !important;
+    text-shadow: none !important;
+  }
+}

@@ -1,0 +1,42 @@
+<div class="game-board">
+  
+  <!-- Left Click Zone -->
+  <div class="click-zone left-zone" 
+       [class.about-to-win]="leftTeamAboutToWin"
+       [class.disabled]="!isClickable"
+       (click)="onLeftClick()">
+    <div class="zone-label">
+      <span class="team-name">{{leftTeamName}}</span>
+      <!-- <span class="click-hint">← CLICK HERE</span> -->
+      <div class="debug">Clicks: {{leftClicks}}</div>
+    </div>
+  </div>
+
+  <!-- GIF Player Container -->
+  <div class="gif-container">
+    <!-- CENTER LINE - ADD THIS -->
+    <div class="center-line"></div>
+    <app-gif-player></app-gif-player>
+  </div>
+
+  <!-- Right Click Zone -->
+  <div class="click-zone right-zone"
+       [class.about-to-win]="rightTeamAboutToWin"
+       [class.disabled]="!isClickable"
+       (click)="onRightClick()">
+    <div class="zone-label">
+      <!-- <span class="click-hint">CLICK HERE →</span> -->
+      <span class="team-name">{{rightTeamName}}</span>
+      <div class="debug">Clicks: {{rightClicks}}</div>
+    </div>
+  </div>
+
+  <!-- Winner Announcement -->
+  <div *ngIf="showWinner" class="winner-announcement">
+    <div class="winner-card">
+      <h2>🎉 {{winnerTeam}} WINS! 🎉</h2>
+      <p>Final Score: {{leftTeamName}}: {{leftClicks}} - {{rightTeamName}}: {{rightClicks}}</p>
+      <button class="reset-btn" (click)="resetGame()">Play Again</button>
+    </div>
+  </div>
+</div>

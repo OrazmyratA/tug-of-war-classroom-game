@@ -1,35 +1,42 @@
 <div class="gif-player" [style.left.%]="gifPosition" [style.width.%]="gifWidth">
   <div class="gif-wrapper">
-    <!-- PLAYING GIF - WITH REFERENCE FOR FORCE LOOP -->
-    <img #gifElement
-         *ngIf="currentGif === 'playing'"
-         [src]="gifSrc"
-         alt="Kids playing tug of war"
-         class="gif-image playing-gif"
-         [class.paused]="isPaused"
-         (error)="onGifError()">
+    <!-- VIDEO - With error handling and timestamp -->
+    <video *ngIf="currentGif === 'playing'"
+           autoplay
+           loop
+           muted
+           playsinline
+           disablePictureInPicture
+           [class.paused]="isPaused"
+           class="gif-image playing-video"
+           preload="auto"
+           (error)="onVideoError($event)">
+      <source [src]="videoPath" type="video/mp4">
+      <!-- Fallback if video fails -->
+      <img [src]="fallbackGifPath" alt="Kids playing tug of war" class="gif-image">
+    </video>
     
     <!-- WINNER GIFS -->
     <img *ngIf="currentGif === 'leftWin'"
-         src="/gifs/left-win.gif"
+         [src]="leftWinPath"
          alt="Left team victory celebration"
          class="gif-image winner-gif"
          [class.winner]="isWinner">
          
     <img *ngIf="currentGif === 'rightWin'"
-         src="/gifs/right-win.gif"
+         [src]="rightWinPath"
          alt="Right team victory celebration"
          class="gif-image winner-gif"
          [class.winner]="isWinner">
     
     <!-- Position indicator -->
-    <div class="position-indicator" *ngIf="showPosition">
+    <!-- <div class="position-indicator" *ngIf="showPosition">
       {{gifPosition.toFixed(1)}}%
-    </div>
+    </div> -->
 
     <!-- One click to win indicator -->
     <div class="about-to-win-indicator" *ngIf="showAboutToWin">
       ⭐ ONE MORE CLICK! ⭐
     </div>
   </div>
-</div>  
+</div>

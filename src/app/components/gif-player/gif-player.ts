@@ -1,5 +1,6 @@
-import { Component, OnInit, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { GameStateService } from '../../services/game-state';
+import { Url } from '../../services/url';
 import { Subscription } from 'rxjs';
 
 type GifType = 'playing' | 'leftWin' | 'rightWin';
@@ -11,8 +12,6 @@ type GifType = 'playing' | 'leftWin' | 'rightWin';
   standalone: false
 })
 export class GifPlayer implements OnInit, OnDestroy {
-  @ViewChild('gifElement') gifElement!: ElementRef<HTMLImageElement>;
-  
   gifPosition: number = 10;
   gifWidth: number = 80;
   currentGif: GifType = 'playing';
@@ -21,125 +20,60 @@ export class GifPlayer implements OnInit, OnDestroy {
   showPosition: boolean = true;
   showAboutToWin: boolean = false;
   
-  // ✅ MAIN GIF SOURCE
-  gifSrc: string = '/gifs/playing.gif';
+  // ✅ Dynamic paths
+  videoPath: string = '';
+  leftWinPath: string = '';
+  rightWinPath: string = '';
+  fallbackGifPath: string = '';
   
   private stateSubscription: Subscription | null = null;
-  private loopInterval: any = null;
-  private preloadImages: HTMLImageElement[] = [];
 
-  constructor(private gameService: GameStateService) {
-    // ✅ PRELOAD THE GIF and keep it in memory
-    this.preloadGif();
+  constructor(
+    private gameService: GameStateService,
+    private urlService: Url
+  ) {
+    // Initialize paths in constructor
+    this.updatePaths();
   }
 
   ngOnInit(): void {
-    // Subscribe to state changes
     this.stateSubscription = this.gameService.state$.subscribe(state => {
       this.updateGifState(state);
     });
     
-    // ✅ START FORCE LOOP
-    this.startForceLoop();
+    // Update paths on init
+    this.updatePaths();
   }
 
-  private preloadGif(): void {
-    // Preload multiple instances of the GIF
-    for (let i = 0; i < 3; i++) {
-      const img = new Image();
-      img.src = '/gifs/playing.gif';
-      this.preloadImages.push(img);
-    }
-    console.log('✅ GIF preloaded');
+  private updatePaths(): void {
+    this.videoPath = this.urlService.getVideoPath();
+    this.leftWinPath = this.urlService.getGifPath('left-win.gif');
+    this.rightWinPath = this.urlService.getGifPath('right-win.gif');
+    this.fallbackGifPath = this.urlService.getGifPath('playing.gif');
   }
 
   private updateGifState(state: any): void {
     this.gifPosition = state.gifPosition;
     this.gifWidth = 80;
-    
-    // Only change if different
-    if (this.currentGif !== state.currentGif) {
-      this.currentGif = state.currentGif as GifType;
-      
-      // Update source based on current GIF
-      if (this.currentGif === 'playing') {
-        this.gifSrc = '/gifs/playing.gif';
-      } else if (this.currentGif === 'leftWin') {
-        this.gifSrc = '/gifs/left-win.gif';
-      } else if (this.currentGif === 'rightWin') {
-        this.gifSrc = '/gifs/right-win.gif';
-      }
-    }
-    
+    this.currentGif = state.currentGif as GifType;
     this.isPaused = state.status === 'paused';
     this.isWinner = state.status === 'leftWin' || state.status === 'rightWin' || state.status === 'draw';
     this.showAboutToWin = state.leftTeam?.isAboutToWin || state.rightTeam?.isAboutToWin || false;
   }
 
-  // ✅ FORCE GIF LOOP - NEW IMPROVED VERSION
-  private startForceLoop(): void {
-    // Clear any existing interval
-    if (this.loopInterval) {
-      clearInterval(this.loopInterval);
-    }
-    
-    // Force reload the GIF every 1.8 seconds
-    this.loopInterval = setInterval(() => {
-      if (this.currentGif === 'playing' && !this.isPaused && this.gifElement) {
-        try {
-          const img = this.gifElement.nativeElement;
-          
-          // Save current scroll position
-          const scrollPos = window.scrollY;
-          
-          // Force reload by resetting src
-          const currentSrc = img.src;
-          img.src = '';
-          
-          setTimeout(() => {
-            // Restore src with cache buster
-            img.src = '/gifs/playing.gif?t=' + new Date().getTime();
-            
-            // Restore scroll position
-            window.scrollTo(0, scrollPos);
-          }, 10);
-          
-          console.log('🔄 GIF loop forced at', new Date().getTime());
-        } catch (e) {
-          console.error('GIF loop error:', e);
-        }
-      }
-    }, 1800);
-  }
-
-  // ✅ HANDLE GIF ERROR
-  onGifError(): void {
-    console.error('❌ GIF failed to load, retrying...');
-    setTimeout(() => {
-      if (this.currentGif === 'playing') {
-        this.gifSrc = '/gifs/playing.gif?t=' + new Date().getTime();
-      }
-    }, 100);
-  }
-
-  // ✅ KEEP HELPER METHODS
-  getGifAlt(): string {
-    const altMap: Record<GifType, string> = {
-      'playing': 'Kids playing tug of war',
-      'leftWin': 'Left team victory celebration',
-      'rightWin': 'Right team victory celebration'
-    };
-    return altMap[this.currentGif] || altMap.playing;
+  // ✅ Force reload video when source changes
+  onVideoError(event: any): void {
+    console.log('Video error, reloading with timestamp');
+    const video = event.target;
+    const timestamp = new Date().getTime();
+    video.src = `${this.urlService.getVideoPath()}?t=${timestamp}`;
+    video.load();
+    video.play();
   }
 
   ngOnDestroy(): void {
     if (this.stateSubscription) {
       this.stateSubscription.unsubscribe();
     }
-    if (this.loopInterval) {
-      clearInterval(this.loopInterval);
-    }
-    // Clear preloaded images
-    this.preloadImages = [];
   }
 }

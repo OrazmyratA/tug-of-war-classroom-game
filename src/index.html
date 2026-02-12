@@ -2,12 +2,30 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>TagOfWar</title>
+  <title>Tag of War</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  
+  <!-- Preload video -->
+  <link rel="preload" href="/videos/playing.mp4" as="video" type="video/mp4" crossorigin>
 </head>
 <body>
+  <!-- Hidden preload video -->
+  <video id="preload-video" style="display:none" preload="auto" muted loop>
+    <source src="/videos/playing.mp4" type="video/mp4">
+  </video>
+  
   <app-root></app-root>
+  
+  <script>
+    // Force video preload
+    window.addEventListener('load', function() {
+      const video = document.createElement('video');
+      video.preload = 'auto';
+      video.src = '/videos/playing.mp4';
+      video.load();
+    });
+  </script>
 </body>
 </html>

@@ -1,9 +1,14 @@
 <div class="app-container">
   
-  <!-- SETTINGS MODAL - Separate from other overlays -->
+  <!-- VIDEO BACKGROUND - Always visible when ready -->
+  <div *ngIf="gameState?.status === 'ready'" class="video-background-container">
+    <app-gif-player></app-gif-player>
+  </div>
+
+  <!-- SETTINGS MODAL -->
   <app-settings-modal *ngIf="gameState?.showSettings"></app-settings-modal>
 
-  <!-- START/RESUME OVERLAY - Only for game states -->
+  <!-- START/RESUME OVERLAY -->
   <div *ngIf="!gameState?.showSettings && (gameState?.status === 'ready' || gameState?.status === 'paused')" 
        class="overlay-blur">
     <button class="big-action-button" (click)="startOrResumeGame()">
@@ -15,56 +20,51 @@
     </button>
   </div>
 
-  <!-- WINNER OVERLAY - Show winner GIF and play again -->
-<!-- This will now work without TypeScript errors -->
-<div *ngIf="gameState && (gameState.status === 'leftWin' || gameState.status === 'rightWin' || gameState.status === 'draw')" 
-     class="overlay-blur winner-overlay">
-  <div class="winner-card">
-    <!-- Handle each status separately -->
-    <h2 *ngIf="gameState.status === 'leftWin'">
-      🎉 {{ gameState.leftTeam.name }} WINS! 🎉
-    </h2>
-    <h2 *ngIf="gameState.status === 'rightWin'">
-      🎉 {{ gameState.rightTeam.name }} WINS! 🎉
-    </h2>
-    <h2 *ngIf="gameState.status === 'draw'">
-      🤝 IT'S A DRAW! 🤝
-    </h2>
-    
-    <!-- Score display -->
-    <p>Final Score: {{gameState.leftTeam.name}}: {{gameState.leftTeam.clicks}} - {{gameState.rightTeam.name}}: {{gameState.rightTeam.clicks}}</p>
-    
-    <!-- GIF display -->
-    <div class="winner-gif-container">
-      <img *ngIf="gameState.status === 'leftWin'" 
-           src="/gifs/left-win.gif" 
-           alt="Left Team Wins"
-           class="winner-gif">
-      <img *ngIf="gameState.status === 'rightWin'" 
-           src="/gifs/right-win.gif" 
-           alt="Right Team Wins"
-           class="winner-gif">
-      <div *ngIf="gameState.status === 'draw'" class="draw-gif-placeholder">
-        <div class="draw-symbol">🤝</div>
-        <p>Both teams fought well!</p>
+  <!-- WINNER OVERLAY -->
+  <div *ngIf="gameState && (gameState.status === 'leftWin' || gameState.status === 'rightWin' || gameState.status === 'draw')" 
+       class="overlay-blur winner-overlay">
+    <div class="winner-card">
+      <h2 *ngIf="gameState.status === 'leftWin'">
+        🎉 {{ gameState.leftTeam.name }} WINS! 🎉
+      </h2>
+      <h2 *ngIf="gameState.status === 'rightWin'">
+        🎉 {{ gameState.rightTeam.name }} WINS! 🎉
+      </h2>
+      <h2 *ngIf="gameState.status === 'draw'">
+        🤝 IT'S A DRAW! 🤝
+      </h2>
+      
+      <p>Final Score: {{gameState.leftTeam.name}}: {{gameState.leftTeam.clicks}} - {{gameState.rightTeam.name}}: {{gameState.rightTeam.clicks}}</p>
+      
+      <div class="winner-gif-container">
+        <img *ngIf="gameState.status === 'leftWin'" 
+             src="/gifs/left-win.gif" 
+             alt="Left Team Wins"
+             class="winner-gif">
+        <img *ngIf="gameState.status === 'rightWin'" 
+             src="/gifs/right-win.gif" 
+             alt="Right Team Wins"
+             class="winner-gif">
+        <div *ngIf="gameState.status === 'draw'" class="draw-gif-placeholder">
+          <div class="draw-symbol">🤝</div>
+          <p>Both teams fought well!</p>
+        </div>
       </div>
+      
+      <button class="big-action-button reset-btn" (click)="resetGame()">
+        🔄 PLAY AGAIN
+      </button>
     </div>
-    
-    <!-- Play Again Button -->
-    <button class="big-action-button reset-btn" (click)="resetGame()">
-      🔄 PLAY AGAIN
-    </button>
   </div>
-</div>
 
-  <!-- PAUSE BUTTON (Small top-right) -->
+  <!-- PAUSE BUTTON -->
   <button *ngIf="gameState?.status === 'running' && !gameState?.showSettings" 
           class="pause-button"
           (click)="pauseGame()">
     ⏸️ Pause
   </button>
 
-  <!-- REST OF APP (Header, game board, etc.) -->
+  <!-- HEADER -->
   <header class="app-header">
     <button class="gear-btn" (click)="openSettings()" 
             [disabled]="gameState?.status === 'leftWin' || gameState?.status === 'rightWin' || gameState?.status === 'draw'">
@@ -73,13 +73,13 @@
     <h1 class="game-title">TUG OF WAR</h1>
   </header>
 
+  <!-- TIMER -->
   <app-timer-display *ngIf="gameState?.settings?.enableTimer"></app-timer-display>
-  <app-game-board></app-game-board>
-  <app-score-board></app-score-board>
   
-  <!-- Test buttons (optional) -->
-  <!-- <button (click)="testMovement()">Test Movement</button>
-  <button (click)="hardReset()" style="position: fixed; top: 10px; right: 10px; z-index: 1000;">
-    🔄 Hard Reset
-  </button> -->
+  <!-- GAME BOARD - Only show when game is running/paused, not when ready -->
+  <app-game-board *ngIf="gameState?.status !== 'ready'"></app-game-board>
+  
+  <!-- SCORE BOARD - Always show except during ready state? -->
+  <app-score-board *ngIf="gameState?.status !== 'ready'"></app-score-board>
+  
 </div>
